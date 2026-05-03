@@ -5,26 +5,27 @@ import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { CurrentUser } from './decorators/current-user.decorator';
 import { RegisterUserDto } from './dto/create-user.dto';
+import type { AuthResponse, AuthUser } from './interfaces/auth.interfaces';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  @Post('register')
+  @Post('sign-up')
   async register(
     @Body() body: RegisterUserDto,
     @Headers('user-agent') userAgent?: string,
     @Ip() ipAddress?: string,
-  ) {
+  ): Promise<AuthResponse> {
     return this.authService.registerUser(body, { userAgent, ipAddress });
   }
 
-  @Post('login')
+  @Post('sign-in')
   async login(
     @Body() body: LoginUserDto,
     @Headers('user-agent') userAgent?: string,
     @Ip() ipAddress?: string,
-  ) {
+  ): Promise<AuthResponse> {
     return this.authService.loginUser(body, { userAgent, ipAddress });
   }
 
@@ -35,13 +36,13 @@ export class AuthController {
 
   @UseGuards(JwtAuthGuard)
   @Post('logout')
-  async logout(@CurrentUser() user: { sessionId: string }) {
+  async logout(@CurrentUser() user: AuthUser) {
     return this.authService.logout(user.sessionId);
   }
 
   @UseGuards(JwtAuthGuard)
   @Post('logout-all')
-  async logoutAll(@CurrentUser() user: { id: string }) {
+  async logoutAll(@CurrentUser() user: AuthUser) {
     return this.authService.logoutAll(user.id);
   }
 }

@@ -70,22 +70,54 @@ model UserProfile {
 }
 
 model Product {
-  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name            String   @db.VarChar(255)
-  brand           String?  @db.VarChar(255)
-  caloriesPer100g Decimal  @map("calories_per_100g") @db.Decimal(6, 2)
-  proteinPer100g  Decimal? @default(0) @map("protein_per_100g") @db.Decimal(6, 2)
-  fatPer100g      Decimal? @default(0) @map("fat_per_100g") @db.Decimal(6, 2)
-  carbsPer100g    Decimal? @default(0) @map("carbs_per_100g") @db.Decimal(6, 2)
-  isVerified      Boolean? @default(false) @map("is_verified")
-  createdBy       String?  @map("created_by") @db.Uuid
-  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  nameUk String @map("name_uk") @db.VarChar(255)
+  nameEn String @map("name_en") @db.VarChar(255)
+
+  brand String? @db.VarChar(255)
+
+  calories Decimal  @db.Decimal(8, 2)
+  proteins Decimal  @db.Decimal(8, 2)
+  fats     Decimal  @db.Decimal(8, 2)
+  carbs    Decimal  @db.Decimal(8, 2)
+  fiber    Decimal? @db.Decimal(8, 2)
+
+  source String? @db.VarChar(50)
+
+  usdaFoodId Int? @unique @map("usda_food_id")
+
+  userId String? @map("user_id") @db.Uuid
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: NoAction)
 
   mealEntries MealEntry[]
-  user        User?       @relation(fields: [createdBy], references: [id], onUpdate: NoAction)
 
-  @@index([name], map: "idx_products_name")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  @@index([nameUk])
+  @@index([nameEn])
+  @@index([userId])
   @@map("products")
+}
+
+model SearchTranslation {
+  id String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+
+  sourceText String @map("source_text") @db.VarChar(255)
+  targetText String @map("target_text") @db.VarChar(255)
+
+  sourceLang String @default("uk") @map("source_lang") @db.VarChar(10)
+  targetLang String @default("en") @map("target_lang") @db.VarChar(10)
+
+  usageCount Int @default(0) @map("usage_count")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  @@unique([sourceText, sourceLang, targetLang])
+  @@index([sourceText])
+  @@map("search_translations")
 }
 
 model MealEntry {

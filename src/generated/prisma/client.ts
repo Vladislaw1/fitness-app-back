@@ -60,6 +60,11 @@ export type UserProfile = Prisma.UserProfileModel
  */
 export type Product = Prisma.ProductModel
 /**
+ * Model SearchTranslation
+ * 
+ */
+export type SearchTranslation = Prisma.SearchTranslationModel
+/**
  * Model MealEntry
  * 
  */

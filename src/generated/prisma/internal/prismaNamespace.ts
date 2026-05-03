@@ -388,6 +388,7 @@ export const ModelName = {
   Session: 'Session',
   UserProfile: 'UserProfile',
   Product: 'Product',
+  SearchTranslation: 'SearchTranslation',
   MealEntry: 'MealEntry'
 } as const
 
@@ -404,7 +405,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "userProfile" | "product" | "mealEntry"
+    modelProps: "user" | "session" | "userProfile" | "product" | "searchTranslation" | "mealEntry"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -704,6 +705,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SearchTranslation: {
+      payload: Prisma.$SearchTranslationPayload<ExtArgs>
+      fields: Prisma.SearchTranslationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SearchTranslationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SearchTranslationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SearchTranslationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SearchTranslationPayload>
+        }
+        findFirst: {
+          args: Prisma.SearchTranslationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SearchTranslationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SearchTranslationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SearchTranslationPayload>
+        }
+        findMany: {
+          args: Prisma.SearchTranslationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SearchTranslationPayload>[]
+        }
+        create: {
+          args: Prisma.SearchTranslationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SearchTranslationPayload>
+        }
+        createMany: {
+          args: Prisma.SearchTranslationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SearchTranslationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SearchTranslationPayload>[]
+        }
+        delete: {
+          args: Prisma.SearchTranslationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SearchTranslationPayload>
+        }
+        update: {
+          args: Prisma.SearchTranslationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SearchTranslationPayload>
+        }
+        deleteMany: {
+          args: Prisma.SearchTranslationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SearchTranslationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SearchTranslationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SearchTranslationPayload>[]
+        }
+        upsert: {
+          args: Prisma.SearchTranslationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SearchTranslationPayload>
+        }
+        aggregate: {
+          args: Prisma.SearchTranslationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSearchTranslation>
+        }
+        groupBy: {
+          args: Prisma.SearchTranslationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SearchTranslationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SearchTranslationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SearchTranslationCountAggregateOutputType> | number
+        }
+      }
+    }
     MealEntry: {
       payload: Prisma.$MealEntryPayload<ExtArgs>
       fields: Prisma.MealEntryFieldRefs
@@ -872,18 +947,36 @@ export type UserProfileScalarFieldEnum = (typeof UserProfileScalarFieldEnum)[key
 
 export const ProductScalarFieldEnum = {
   id: 'id',
-  name: 'name',
+  nameUk: 'nameUk',
+  nameEn: 'nameEn',
   brand: 'brand',
-  caloriesPer100g: 'caloriesPer100g',
-  proteinPer100g: 'proteinPer100g',
-  fatPer100g: 'fatPer100g',
-  carbsPer100g: 'carbsPer100g',
-  isVerified: 'isVerified',
-  createdBy: 'createdBy',
-  createdAt: 'createdAt'
+  calories: 'calories',
+  proteins: 'proteins',
+  fats: 'fats',
+  carbs: 'carbs',
+  fiber: 'fiber',
+  source: 'source',
+  usdaFoodId: 'usdaFoodId',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const SearchTranslationScalarFieldEnum = {
+  id: 'id',
+  sourceText: 'sourceText',
+  targetText: 'targetText',
+  sourceLang: 'sourceLang',
+  targetLang: 'targetLang',
+  usageCount: 'usageCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SearchTranslationScalarFieldEnum = (typeof SearchTranslationScalarFieldEnum)[keyof typeof SearchTranslationScalarFieldEnum]
 
 
 export const MealEntryScalarFieldEnum = {
@@ -1104,6 +1197,7 @@ export type GlobalOmitConfig = {
   session?: Prisma.SessionOmit
   userProfile?: Prisma.UserProfileOmit
   product?: Prisma.ProductOmit
+  searchTranslation?: Prisma.SearchTranslationOmit
   mealEntry?: Prisma.MealEntryOmit
 }
 

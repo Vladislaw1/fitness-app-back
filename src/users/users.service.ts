@@ -5,15 +5,15 @@ import { PrismaService } from '../../prisma/prisma.service';
 export class UsersService {
   constructor(private readonly prisma: PrismaService) {}
 
-  getUsers(){
+  getUsers() {
     return this.prisma.user.findMany({
       include: {
         userProfile: true,
       },
-    })
+    });
   }
 
-  getUserById(id: string){
+  getUserById(id: string) {
     return this.prisma.user.findUnique({
       where: { id },
       include: {
@@ -21,9 +21,9 @@ export class UsersService {
         mealEntries: {
           include: {
             product: true,
-          }
-        }
-      }
-    })
+          },
+        },
+      },
+    });
   }
 }

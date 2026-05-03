@@ -55,6 +55,7 @@ export const ModelName = {
   Session: 'Session',
   UserProfile: 'UserProfile',
   Product: 'Product',
+  SearchTranslation: 'SearchTranslation',
   MealEntry: 'MealEntry'
 } as const
 
@@ -129,18 +130,36 @@ export type UserProfileScalarFieldEnum = (typeof UserProfileScalarFieldEnum)[key
 
 export const ProductScalarFieldEnum = {
   id: 'id',
-  name: 'name',
+  nameUk: 'nameUk',
+  nameEn: 'nameEn',
   brand: 'brand',
-  caloriesPer100g: 'caloriesPer100g',
-  proteinPer100g: 'proteinPer100g',
-  fatPer100g: 'fatPer100g',
-  carbsPer100g: 'carbsPer100g',
-  isVerified: 'isVerified',
-  createdBy: 'createdBy',
-  createdAt: 'createdAt'
+  calories: 'calories',
+  proteins: 'proteins',
+  fats: 'fats',
+  carbs: 'carbs',
+  fiber: 'fiber',
+  source: 'source',
+  usdaFoodId: 'usdaFoodId',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const SearchTranslationScalarFieldEnum = {
+  id: 'id',
+  sourceText: 'sourceText',
+  targetText: 'targetText',
+  sourceLang: 'sourceLang',
+  targetLang: 'targetLang',
+  usageCount: 'usageCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SearchTranslationScalarFieldEnum = (typeof SearchTranslationScalarFieldEnum)[keyof typeof SearchTranslationScalarFieldEnum]
 
 
 export const MealEntryScalarFieldEnum = {

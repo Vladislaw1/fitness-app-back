@@ -10,6 +10,11 @@ import * as bcrypt from 'bcrypt';
 import type { StringValue } from 'ms';
 import { PrismaService } from '../../prisma/prisma.service';
 import { RegisterUserDto } from './dto/create-user.dto';
+import {
+  AuthResponse,
+  RequestMetadata,
+  UserResponse,
+} from './interfaces/auth.interfaces';
 
 @Injectable()
 export class AuthService {
@@ -97,7 +102,7 @@ export class AuthService {
     role: string;
     isActive: boolean;
     emailVerified: boolean;
-  }) {
+  }): UserResponse {
     return {
       id: user.id,
       email: user.email,
@@ -133,8 +138,8 @@ export class AuthService {
 
   async registerUser(
     dto: RegisterUserDto,
-    meta?: { userAgent?: string; ipAddress?: string },
-  ) {
+    meta?: RequestMetadata,
+  ): Promise<AuthResponse> {
     const existingUser = await this.prisma.user.findUnique({
       where: { email: dto.email },
     });
@@ -194,8 +199,8 @@ export class AuthService {
 
   async loginUser(
     dto: LoginUserDto,
-    meta?: { userAgent?: string; ipAddress?: string },
-  ) {
+    meta?: RequestMetadata,
+  ): Promise<AuthResponse> {
     const user = await this.validateUser(dto.email, dto.password);
 
     const session = await this.prisma.session.create({
